@@ -1,5 +1,6 @@
 # Files unique to repo
 logs/
+.env
 
 # Python-generated files
 __pycache__/
