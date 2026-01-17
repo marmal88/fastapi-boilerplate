@@ -33,5 +33,5 @@ def setup_logging():
         logging.basicConfig(level=logging.INFO)
         message = "Basic config"
 
-    logger = logging.getLogger(__name__)
-    logger.info(f"Logging started. Using: {message}")
+    LOGGER = logging.getLogger(__name__)
+    LOGGER.info(f"Logging started | Using: {message}")
