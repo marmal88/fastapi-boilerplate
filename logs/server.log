@@ -1,0 +1,4 @@
+[INFO|logging|L15 2026-01-17T15:24:45+0800: Logging started]
+[INFO|main|L16 2026-01-17T15:24:45+0800: This is an info message]
+[2026-01-17T15:27:23+0800 | (levelname)s | logging | L15 : Logging started]
+[2026-01-17T15:27:23+0800 | (levelname)s | main | L16 : This is an info message]
