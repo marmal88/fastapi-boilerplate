@@ -1,0 +1,45 @@
+services:
+  # redis-commander:
+  #   image: rediscommander/redis-commander:latest
+  #   container_name: redis_ui
+  #   restart: always
+  #   ports:
+  #     - "8081:8081"
+  #   environment:
+  #     - REDIS_HOSTS=Cache:redis_fastapi:${REDIS_PORT}:0:${REDIS_PASSWORD}
+  #   depends_on:
+  #     - redis
+  #   networks:
+  #     - fastapi_network
+
+  redis:
+    image: redis:8.4.0-alpine
+    container_name: redis_fastapi
+    restart: always
+    ports:
+      - "${REDIS_PORT}:${REDIS_PORT}"
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - fastapi_network
+
+  backend:
+    restart: always
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    networks:
+      - fastapi_network
+
+networks:
+  fastapi_network:
+    driver: bridge

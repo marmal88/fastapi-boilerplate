@@ -14,6 +14,18 @@ class AppSettings(BaseSettings):
     CONTACT_EMAIL: EmailStr | None = None
 
 
+class RedisSettings(BaseSettings):
+    ENABLE_REDIS: bool = True
+    REDIS_HOST: str = "localhost"
+    REDIS_PORT: int = 6379
+    REDIS_USERNAME: str | None = None
+    REDIS_PASSWORD: str | None = None
+
+
+class RateLimiterSettings(BaseSettings):
+    ENABLE_RATE_LIMITER: bool = True
+
+
 class EnvironmentOption(str, Enum):
     LOCAL = "local"
     STAGING = "staging"
@@ -26,6 +38,8 @@ class EnvironmentSettings(BaseSettings):
 
 class Settings(
     AppSettings,
+    RedisSettings,
+    RateLimiterSettings,
     EnvironmentSettings,
 ):
     model_config = SettingsConfigDict(

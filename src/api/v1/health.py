@@ -22,5 +22,4 @@ async def health():
         "version": settings.APP_VERSION,
         "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
     }
-
     return response

@@ -10,14 +10,15 @@ RUN pip install uv
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies using uv
-RUN uv sync --no-cache
+RUN uv sync --no-cache --no-dev --frozen
 
 # Copy the rest of the application code
 COPY . .
 
 # Expose the application port
-EXPOSE 8881
+EXPOSE 8000
 
 # Command to run the application
-CMD ["uv", "run", "--host=0.0.0.0", "--port=8881", "main:app"]
+CMD ["uv", "run", "-m", "gunicorn", "-k", "uvicorn.workers.UvicornWorker", "-b", "0.0.0.0:8000", "src.main:app"]
 
+# CMD ["uv", "run", "-m", "gunicorn", "src.main:app", "--host=0.0.0.0", "--port=8000"]
